@@ -13,6 +13,7 @@ import (
 	"github.com/alecthomas/kong"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	yamlutil "k8s.io/apimachinery/pkg/util/yaml"
 	yaml "sigs.k8s.io/yaml"
 )
@@ -24,6 +25,11 @@ type App struct {
 	Default   string            `placeholder:"PATH"`
 	Kinds     map[string]string `name:"kind" placeholder:"KIND=PATH;..."`
 	Inputs    []string          `arg:""`
+}
+
+type Document struct {
+	metav1.TypeMeta
+	Metadata metav1.ObjectMeta `yaml:"metadata"`
 }
 
 func init() {
